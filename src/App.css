@@ -1,0 +1,122 @@
+:root{
+  --bg:#0f1724; /* deep navy */
+  --panel:#0b1220;
+  --muted:#94a3b8;
+  --text:#e6eef8;
+  --accent:#6d7cff;
+  --accent-2:#60a5fa;
+  --card:#0f1728;
+  --border:rgba(255,255,255,0.06);
+}
+
+/* Global layout */
+html,body,#root{
+  height:100%;
+}
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:linear-gradient(180deg,var(--bg) 0%, #071025 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* App container: keep content visually centered with breathing room */
+#root{
+  max-width:1200px;
+  margin:0 auto;
+  padding:2rem 1.25rem;
+}
+
+/* Header */
+.app-title{
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  margin-bottom:1rem;
+}
+.app-title h1{font-size:1.9rem;margin:0;line-height:1}
+.app-sub{color:var(--muted);font-size:.95rem;margin-top:.25rem}
+
+/* Cards row */
+.cards{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0 1.25rem}
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid var(--border);
+  padding:1rem 1.25rem;
+  border-radius:10px;
+  min-width:180px;
+  flex:1 1 180px;
+}
+.card h3{margin:.25rem 0;color:var(--muted);font-size:.85rem}
+.card .value{font-weight:700;color:var(--text);font-size:1.05rem}
+
+/* Card icons and layout */
+.cards .card{display:flex;flex-direction:column;gap:.5rem;align-items:flex-start;min-height:110px}
+.cards .card .icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;background:rgba(109,124,255,0.06);color:var(--accent);}
+.cards .card .icon svg{width:22px;height:22px}
+
+/* Header / Title tweaks */
+#root .app-title h1{font-size:2.25rem;letter-spacing:-0.5px}
+#root .app-title svg{width:34px;height:34px;color:var(--accent-2)}
+#root .app-title p{margin-top:.35rem;color:var(--muted)}
+
+/* Hero serial panel */
+.serial-panel{
+  background:linear-gradient(90deg, rgba(109,124,255,0.12), rgba(96,165,250,0.08));
+  border-radius:12px;padding:1.25rem 1.5rem;border:1px solid rgba(109,124,255,0.08);
+  box-shadow:0 6px 20px rgba(7,16,37,0.45);
+}
+.serial-panel h3{color:var(--accent-2);margin:0;font-weight:600}
+.serial-panel .text-xl{font-size:1.6rem;font-weight:700;color:var(--text)}
+
+/* Filters: form-like appearance */
+.filters select, .filters input{background:rgba(255,255,255,0.02);border-radius:8px;padding:.6rem .75rem;border:1px solid rgba(255,255,255,0.04)}
+.filters select:focus, .filters input:focus{box-shadow:0 0 0 4px rgba(109,124,255,0.06);border-color:var(--accent)}
+
+/* Table: stronger header / compact rows */
+.assets-table{font-size:.95rem}
+.assets-table thead th{background:transparent;padding-top:.8rem;padding-bottom:.8rem}
+.assets-table tbody tr td{padding-top:.55rem;padding-bottom:.55rem}
+
+
+/* Dynamic serial */
+.serial{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;}
+
+/* Filters row */
+.filters{display:flex;gap:.5rem;align-items:center;margin-bottom:1rem}
+.filters select,
+.filters input[type="text"]{
+  background:transparent;border:1px solid var(--border);color:var(--text);
+  padding:.4rem .6rem;border-radius:6px;outline:none;min-height:34px;
+}
+.filters select{appearance:none}
+.filters input::placeholder{color:var(--muted)}
+
+/* Assets table */
+.assets-table{width:100%;border-collapse:collapse;margin-top:.75rem}
+.assets-table thead th{
+  text-align:left;padding:.6rem .75rem;border-bottom:1px solid var(--border);color:var(--muted);font-weight:700;font-size:.9rem
+}
+.assets-table tbody td{padding:.6rem .75rem;border-bottom:1px dashed rgba(255,255,255,0.03);vertical-align:middle}
+.assets-table tbody tr:nth-child(even){background:rgba(255,255,255,0.01)}
+.assets-table tbody tr:hover{background:linear-gradient(90deg, rgba(109,124,255,0.03), rgba(96,165,250,0.02))}
+
+.assets-table .sn{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;color:var(--accent-2);}
+.assets-table .name{font-weight:600}
+.assets-table .dept{color:var(--muted);font-size:.95rem}
+
+/* Performance notes */
+.notes{margin-top:1.25rem;padding:1rem;border-radius:8px;background:var(--panel);border:1px solid var(--border)}
+
+/* Responsive */
+@media (max-width:800px){
+  .cards{flex-direction:column}
+  .filters{flex-direction:column;align-items:stretch}
+  .filters select, .filters input{width:100%}
+}
+
+/* Utility smaller text */
+.muted{color:var(--muted);font-size:.9rem}
+
